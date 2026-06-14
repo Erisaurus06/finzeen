@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "868168766268",
+    "firebase_url": "https://pato-6137c-default-rtdb.firebaseio.com",
+    "project_id": "pato-6137c",
+    "storage_bucket": "pato-6137c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:868168766268:android:ff79b2a33d16d06c4d8439",
+        "android_client_info": {
+          "package_name": "com.example.finzeen"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA5JEZWvyXUQYuQdqavAstxOewQnpLPo5w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
