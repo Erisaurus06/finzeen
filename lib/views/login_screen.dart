@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:local_auth/local_auth.dart';
+import 'package:finzeen/services/notification_service.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -43,6 +44,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         email: _emailController.text.trim(),
         password: _passwordController.text.trim(),
       );
+      await NotificationService.instance.showAuthNotification(
+        isLogin: true,
+      ); // Notificación de bienvenida
       // Nota: No necesitas hacer Navigator.push, porque el StreamBuilder en main.dart
       // detectará el cambio y te llevará automáticamente al Dashboard.
     } on FirebaseAuthException catch (e) {

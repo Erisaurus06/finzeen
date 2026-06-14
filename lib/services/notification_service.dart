@@ -122,4 +122,34 @@ class NotificationService {
       platformDetails,
     );
   }
+
+  // MÓDULO: NOTIFICACIONES DE AUTENTICACIÓN
+  Future<void> showAuthNotification({required bool isLogin}) async {
+    final title = isLogin ? '¡Bienvenido de nuevo! 🎉' : 'Sesión cerrada 👋';
+    final body = isLogin
+        ? 'Has iniciado sesión correctamente en Finzeen.'
+        : 'Has cerrado tu sesión de forma segura. ¡Vuelve pronto!';
+
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
+          'finzeen_auth_channel',
+          'Autenticación',
+          channelDescription: 'Notificaciones de inicio y cierre de sesión.',
+          importance: Importance.high,
+          priority: Priority.high,
+          color: Color(0xFF047857),
+        );
+
+    const NotificationDetails platformDetails = NotificationDetails(
+      android: androidDetails,
+      iOS: DarwinNotificationDetails(),
+    );
+
+    await _notificationsPlugin.show(
+      isLogin ? 200 : 201, // ID único dependiendo de la acción
+      title,
+      body,
+      platformDetails,
+    );
+  }
 }

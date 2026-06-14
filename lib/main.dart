@@ -177,6 +177,9 @@ class _AuthWrapperState extends State<AuthWrapper> {
             // Si cancela la biometría, lo sacamos de la sesión inmediatamente
             setState(() => _isChecking = false);
             await FirebaseAuth.instance.signOut();
+            await NotificationService.instance.showAuthNotification(
+              isLogin: false,
+            );
           }
           return;
         } catch (e) {

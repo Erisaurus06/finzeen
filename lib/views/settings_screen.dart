@@ -490,6 +490,9 @@ class SettingsScreen extends ConsumerWidget {
                   .clearLocalData(); // Limpia caché local
               await FirebaseAuth.instance
                   .signOut(); // Cierra sesión en Firebase
+              await NotificationService.instance.showAuthNotification(
+                isLogin: false,
+              ); // Notificación de salida
               // Nota: ¡El StreamBuilder en main.dart detectará la salida y nos mandará al Login automáticamente!
             },
             child: const Text('Salir'),
